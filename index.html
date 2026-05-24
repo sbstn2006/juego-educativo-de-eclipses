@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura Eclipse — Plataformas</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <section id="screen-menu" class="screen active">
+      <div class="menu-bg" aria-hidden="true"></div>
+
+      <div class="menu-layout">
+        <header class="hero">
+          <p class="arcade-marquee">★ AVENTURA EDUCATIVA ★</p>
+          <div class="hero-logo" aria-hidden="true">
+            <span class="logo-sun"></span>
+            <span class="logo-moon"></span>
+          </div>
+          <h1>
+            <span class="title-line">Aventura</span>
+            <span class="title-line title-accent">Eclipse</span>
+          </h1>
+          <p class="subtitle">Explora · Aprende · ¡A jugar!</p>
+        </header>
+
+        <div class="menu-cabinet">
+          <div class="cabinet-bezel"></div>
+          <div class="menu-card">
+            <div class="menu-panel">
+            <button type="button" id="btn-play" class="btn-play">
+              <span class="btn-play-text">JUGAR</span>
+            </button>
+            <button type="button" id="btn-continue" class="btn-secondary hidden">Continuar partida</button>
+            <p class="level-select-label">Niveles</p>
+            <div class="level-select" id="level-select" aria-label="Seleccionar nivel"></div>
+            </div>
+          </div>
+        </div>
+
+      <details class="how-to">
+        <summary>¿Cómo se juega?</summary>
+        <ul>
+          <li><strong>Plataformas:</strong> ← → mover · Espacio/↑ saltar · evita ☠ y ☄</li>
+          <li><strong>Carteles:</strong> acércate y pulsa <kbd>E</kbd></li>
+          <li><strong>Portales ⭐:</strong> responde para continuar</li>
+          <li><strong>Jefe 👾:</strong> tras el nivel 5, 5 preguntas en el hangar → combate en nave (🔫 disparar)</li>
+        </ul>
+      </details>
+
+      <footer class="menu-footer">Último año · Ciencias naturales</footer>
+      </div>
+    </section>
+
+    <section id="screen-game" class="screen">
+      <header class="hud">
+        <button type="button" id="btn-back" class="btn-back">← Menú</button>
+        <div class="hud-center">
+          <span id="hud-level" class="hud-level">Nivel 1</span>
+          <span id="hud-name" class="hud-name">Observatorio</span>
+        </div>
+        <div class="hud-hearts" id="hud-hearts" aria-label="Vidas"></div>
+      </header>
+
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="960" height="540" aria-label="Juego de plataformas"></canvas>
+        <p id="hud-hint" class="hud-hint"></p>
+      </div>
+
+      <div id="touch-controls" class="touch-controls mode-platform">
+        <button type="button" class="touch-btn plat-only" data-key="left" aria-label="Izquierda">◀</button>
+        <button type="button" class="touch-btn touch-jump plat-only" data-key="jump" aria-label="Saltar">▲</button>
+        <button type="button" class="touch-btn plat-only" data-key="right" aria-label="Derecha">▶</button>
+        <button type="button" class="touch-btn touch-read plat-only" data-key="read" aria-label="Leer">📋</button>
+        <button type="button" class="touch-btn touch-fire shoot-only" data-key="fire" aria-label="Disparar">🔫</button>
+      </div>
+    </section>
+
+    <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="overlay-panel" id="overlay-panel">
+        <span class="overlay-tag" id="overlay-tag"></span>
+        <h3 id="overlay-title"></h3>
+        <p id="overlay-body"></p>
+        <div id="overlay-choices" class="overlay-choices hidden"></div>
+        <button type="button" id="overlay-btn" class="btn-primary">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
